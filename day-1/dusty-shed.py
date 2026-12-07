@@ -1,6 +1,7 @@
 import requests
 from dotenv import load_dotenv
 import os
+import math
 
 url = "https://adventofcode.com/2026/day/1/input"
 
@@ -51,6 +52,9 @@ def top_num_modes(num_count):
     return num_list
 print("hi")
 print(top_num_modes(3))
+
+result = math.prod(top_num_modes(3))
+print(f"The top three nodes' result is: {result}")
 
 
 
