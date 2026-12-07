@@ -41,7 +41,7 @@ def top_num_modes(num_count):
     bucket_list_copy = buckets.copy()
 
     for i in range(num_count):
-        for j in range(len(bucket_list_copy)):
+        for j in range(99, len(bucket_list_copy)):
             if bucket_list_copy[j] > highest_mode:
                 highest_mode = bucket_list_copy[j]
                 highest_index = j
@@ -55,6 +55,39 @@ print(top_num_modes(3))
 
 result = math.prod(top_num_modes(3))
 print(f"The top three nodes' result is: {result}")
+
+
+'''
+Now is the time for finding the least IDs
+'''
+
+data_set = set(data_list)
+
+def low_num_nodes(num_count):
+    num_list = []
+    
+    bucket_list_copy = buckets.copy()
+
+    for i in range(num_count):
+        lowest_mode = len(data_list) + 1
+        lowest_index = 99
+        for j in range(99, len(bucket_list_copy)):
+            if bucket_list_copy[j] < lowest_mode and j in data_set:
+                lowest_index = j
+                lowest_mode = bucket_list_copy[j]
+        num_list.append(lowest_index)
+        bucket_list_copy[lowest_index] = len(data_list) + 1
+        
+        
+    return num_list
+
+result = math.prod(low_num_nodes(3))
+print(low_num_nodes(3))
+print(result)
+
+
+
+
 
 
 
